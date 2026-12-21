@@ -1,0 +1,183 @@
+{
+  "username": "ayushshukla45",
+  "header": {
+    "name": "AYUSH",
+    "role": "Computer Science Student | Software Developer | AI/ML Learner",
+    "location": "India",
+    "avatar": "profile/avatar.jpg",
+    "avatarDark": "profile/avatar-dark.png",
+    "avatarLight": "profile/avatar-light.png"
+  },
+  "palette": {
+    "dark": {
+      "card": "#140A0B",
+      "tile": "#1C0E10",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "empty": "#24100F",
+      "accent": "#E1141A",
+      "highlight": "#FF5A5E",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portraitShades": ["#3A0B0F", "#5A0D12", "#7D1016", "#A41319", "#C9141A", "#E1141A", "#FF5A5E"]
+    },
+    "light": {
+      "card": "#FBF3EC",
+      "tile": "#F3E7E1",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "empty": "#F1E2DD",
+      "accent": "#E1141A",
+      "highlight": "#9A0B10",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portraitShades": ["#F7CFC9", "#F3A9A0", "#EC7C73", "#E1141A", "#C01016", "#9A0B10", "#6B0609"]
+    }
+  },
+  "about": {
+    "title": "about",
+    "subtitle": "profile-timeline",
+    "entries": [
+      {
+        "marker": "now",
+        "tag": "ACTIVE",
+        "text": "Building full-stack & AI/ML apps | Google Student Ambassador '25–'26",
+        "date": "2025–'26"
+      },
+      {
+        "marker": "m05",
+        "tag": "INTERN",
+        "text": "Product Engineering with AI Intern @ CCC Digital India (Cash Prize)",
+        "date": "CCC"
+      },
+      {
+        "marker": "m04",
+        "tag": "DSA",
+        "text": "Solved 200+ LeetCode & 200+ CodeChef algorithmic problems",
+        "date": "Ongoing"
+      },
+      {
+        "marker": "m03",
+        "tag": "OSS",
+        "text": "GSSoC 2025, Open Source Connect India & HACKX participant",
+        "date": "2025"
+      },
+      {
+        "marker": "m02",
+        "tag": "UI",
+        "text": "Next Tech Labs — built 10+ reusable React components",
+        "date": "Labs"
+      },
+      {
+        "marker": "m01",
+        "tag": "EDU",
+        "text": "B.Tech CSE @ SRM AP (8.8 CGPA, 4th sem) | UIMO AIR 843, NSTSE AIR 1948",
+        "date": "SRM AP"
+      }
+    ]
+  },
+  "stack": [
+    { "name": "C", "icon": "siC" },
+    { "name": "C++", "icon": "siCplusplus" },
+    { "name": "Python", "icon": "siPython" },
+    { "name": "HTML5", "icon": "siHtml5" },
+    { "name": "CSS", "icon": "siCss" },
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "React", "icon": "siReact" },
+    { "name": "Node.js", "icon": "siNodedotjs" },
+    { "name": "Express", "icon": "siExpress" },
+    { "name": "MongoDB", "icon": "siMongodb" },
+    { "name": "MySQL", "icon": "siMysql" },
+    { "name": "Tailwind", "icon": "siTailwindcss" },
+    { "name": "Scikit-Learn", "icon": "siScikitlearn" },
+    { "name": "Pandas", "icon": "siPandas" },
+    { "name": "Git", "icon": "siGit" }
+  ],
+  "projects": [
+    {
+      "name": "FinDash",
+      "repo": "Finance-Dashboard",
+      "url": "https://github.com/ayushshukla45/Finance-Dashboard",
+      "description": "Interactive React & TypeScript financial dashboard with Recharts analytics and strict Admin/Viewer RBAC.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["React 19", "Recharts", "RBAC"]
+    },
+    {
+      "name": "Rentie",
+      "repo": "cloth_rental",
+      "url": "https://github.com/ayushshukla45/cloth_rental",
+      "description": "Full-stack MERN clothing rental platform featuring responsive Tailwind CSS UI and booking workflows.",
+      "language": "JavaScript",
+      "languageColor": "#F7DF1E",
+      "tags": ["MERN", "Tailwind CSS", "REST API"]
+    },
+    {
+      "name": "Academic Performance Predictor",
+      "repo": "Student-Performance-Predictor",
+      "url": "https://github.com/ayushshukla45/Student-Performance-Predictor",
+      "description": "ML GPA prediction web app trained on 2,392 student records using Random Forest and Streamlit.",
+      "language": "Python",
+      "languageColor": "#3776AB",
+      "tags": ["scikit-learn", "Streamlit", "ML"]
+    },
+    {
+      "name": "Minimalist Companion App",
+      "repo": "Project-Minimalist-Companion-App",
+      "url": "https://github.com/ayushshukla45/Project-Minimalist-Companion-App",
+      "liveUrl": "https://minimalist-skincare-companionapp.netlify.app/",
+      "description": "A minimalist skincare companion web app that guides users through skin assessment, displays results, recommends products and helps build personalized skincare routines.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["React", "TypeScript", "Tailwind CSS", "Vite"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "sublabel": "@ayushshukla45",
+      "url": "https://github.com/ayushshukla45",
+      "icon": "siGithub"
+    },
+    {
+      "label": "LinkedIn",
+      "sublabel": "in/urayushshukla",
+      "url": "https://linkedin.com/in/urayushshukla",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "sublabel": "urayushshukla@gmail.com",
+      "url": "mailto:urayushshukla@gmail.com",
+      "icon": "siGmail"
+    },
+    {
+      "label": "Portfolio",
+      "sublabel": "Portfolio",
+      "url": "https://ayushshukla45-github-io.vercel.app/",
+      "icon": "portfolio"
+    }
+  ],
+  "verifiedHighlights": {
+    "education": "B.Tech in Computer Science and Engineering, SRM University AP (8.8 CGPA through 4th semester)",
+    "experience": [
+      "Product Engineering with AI Intern — CCC Digital India Private Limited (Awarded cash prize for outstanding intern performance)",
+      "Next Tech Labs — Built 10+ reusable React components and responsive web interfaces"
+    ],
+    "certifications": [
+      "GirlScript Summer of Code 2025",
+      "Open Source Connect India",
+      "HACKX - Microsoft Student Community"
+    ],
+    "achievements": [
+      "Google Student Ambassador '25–'26",
+      "UIMO AIR 843",
+      "NSTSE AIR 1948"
+    ],
+    "codingProfiles": [
+      { "name": "LeetCode (200+ Problems)", "url": "https://leetcode.com/u/Ayushshukla67" },
+      { "name": "CodeChef (200+ Problems)", "url": "https://www.codechef.com/users/ayush_shukla9" }
+    ]
+  }
+}

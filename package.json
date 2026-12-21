@@ -1,0 +1,23 @@
+{
+  "name": "ayushshukla45-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated contribution-square SVG and GIF cards for ayushshukla45 GitHub profile README",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "gifenc": "1.0.3",
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  }
+}

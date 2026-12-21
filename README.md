@@ -1,170 +1,20 @@
-# 👋 Hi, I'm Ayush Shukla
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.gif" /><img alt="AYUSH — Computer Science Student | Software Developer | AI/ML Learner" src="./profile/cards/header-dark.gif" width="100%" /></picture></p>
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:00C6FF,100:6C63FF&text=Ayush%20Shukla&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Computer%20Science%20Student%20|%20Full%20Stack%20Developer%20|%20AI/ML%20Engineer&descAlignY=60"/>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.gif" /><img alt="AYUSH profile milestone timeline" src="./profile/cards/about-dark.gif" width="100%" /></picture></p>
 
-<p align="center">
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&pause=1000&center=true&vCenter=true&width=850&lines=Computer+Science+Engineering+Student;200%2B+LeetCode+%7C+200%2B+CodeChef+Problems;Frontend+Developer+%7C+React+%26+TypeScript;AI/ML+Engineer;Google+Student+Ambassador"/>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.gif" /><img alt="AYUSH technical stack" src="./profile/cards/stack-dark.gif" width="100%" /></picture></p>
 
-<p align="center">
-<img src="https://komarev.com/ghpvc/?username=ayushshukla45&label=Profile%20Views&color=0e75b6&style=for-the-badge"/>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.gif" /><img alt="ayushshukla45 GitHub statistics" src="./profile/cards/stats-dark.gif" width="49%" /></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.gif" /><img alt="ayushshukla45 programming languages" src="./profile/cards/languages-dark.gif" width="49%" /></picture></p>
 
-## 🌐 Connect
-<p align="center">
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.gif" /><img alt="ayushshukla45 52-week contribution streak" src="./profile/cards/streak-dark.gif" width="100%" /></picture></p>
 
-<a href="https://github.com/ayushshukla45">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-</a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-heading-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-heading-light.gif" /><img alt="Featured projects heading" src="./profile/cards/projects-heading-dark.gif" width="100%" /></picture></p>
 
-<a href="https://linkedin.com/in/urayushshukla">
-  <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-</a>
+<p align="center"><a href="https://github.com/ayushshukla45/Finance-Dashboard"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.gif" /><img alt="FinDash — TypeScript" src="./profile/cards/project-1-dark.gif" width="49%" /></picture></a><a href="https://github.com/ayushshukla45/cloth_rental"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.gif" /><img alt="Rentie — JavaScript" src="./profile/cards/project-2-dark.gif" width="49%" /></picture></a></p>
 
-<a href="mailto:urayushshukla@gmail.com">
-  <img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/>
-</a>
+<p align="center"><a href="https://github.com/ayushshukla45/Student-Performance-Predictor"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.gif" /><img alt="Academic Performance Predictor — Python" src="./profile/cards/project-3-dark.gif" width="49%" /></picture></a><a href="https://github.com/ayushshukla45/Project-Minimalist-Companion-App"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.gif" /><img alt="Minimalist Companion App — TypeScript" src="./profile/cards/project-4-dark.gif" width="49%" /></picture></a></p>
 
-<a href="https://leetcode.com/u/Ayushshukla67">
-  <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/>
-</a>
+<p align="center"><a href="https://github.com/ayushshukla45"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/links-1-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/links-1-light.gif" /><img alt="GitHub (@ayushshukla45)" src="./profile/cards/links-1-dark.gif" width="23%" /></picture></a><a href="https://linkedin.com/in/urayushshukla"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/links-2-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/links-2-light.gif" /><img alt="LinkedIn (in/urayushshukla)" src="./profile/cards/links-2-dark.gif" width="23%" /></picture></a><a href="mailto:urayushshukla@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/links-3-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/links-3-light.gif" /><img alt="Email (urayushshukla@gmail.com)" src="./profile/cards/links-3-dark.gif" width="23%" /></picture></a><a href="https://ayushshukla45-github-io.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/links-4-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/links-4-light.gif" /><img alt="Portfolio" src="./profile/cards/links-4-dark.gif" width="23%" /></picture></a></p>
 
-<a href="https://www.codechef.com/users/ayush_shukla9">
-  <img src="https://img.shields.io/badge/CodeChef-5B4638?style=for-the-badge&logo=codechef&logoColor=white" alt="CodeChef"/>
-</a>
-
-</p>
-
----
-
-## 🚀 About Me
-
-I'm a Computer Science and Engineering student at **SRM University, Andhra Pradesh**, interested in building practical software solutions at the intersection of web development, AI, and machine learning.
-
-💼 **Experience:** [Product Engineering with AI Intern — CCC Digital India]🏆*(Recognized for outstanding intern performance and awarded a cash prize.)*
-- 🎓 **Education:** B.Tech in Computer Science and Engineering, SRM University AP
-- 📊 **Academic Performance:** 8.8 CGPA through the 4th semester
-- 💻 **Development:** React, TypeScript, JavaScript, and modern web technologies
-- 🤖 **AI/ML:** Python, data analysis, feature engineering, and machine learning
-- 🧩 **Problem Solving:** 200+ problems solved on LeetCode and 200+ on CodeChef
-- 🌱 **Currently Exploring:** Deep learning, scalable applications, and applied AI
-
-I enjoy learning by building, solving challenging problems, and turning ideas into useful applications.
-
----
-
-## 🛠️ Technical Skills
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Programming Languages</strong><br/><br/>
-      <img src="https://skillicons.dev/icons?i=c,cpp,python,js,ts" alt="C, C++, Python, JavaScript, TypeScript"/>
-    </td>
-    <td align="center" width="50%">
-      <strong>Frontend Development</strong><br/><br/>
-      <img src="https://skillicons.dev/icons?i=html,css,react,tailwind" alt="HTML, CSS, React, Tailwind CSS"/>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Backend & Databases</strong><br/><br/>
-      <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,mysql" alt="Node.js, Express, MongoDB, MySQL"/>
-    </td>
-    <td align="center" width="50%">
-      <strong>Tools & Platforms</strong><br/><br/>
-      <img src="https://skillicons.dev/icons?i=git,github,vscode" alt="Git, GitHub, VS Code"/>
-    </td>
-  </tr>
-</table>
-
-
-### 🤖 Machine Learning
-
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
-![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge&logo=python&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-AA0000?style=for-the-badge&logoColor=white)
-![KNN](https://img.shields.io/badge/KNN-ML-blue?style=for-the-badge)
-![SVM](https://img.shields.io/badge/SVM-ML-green?style=for-the-badge)
-### 🧠 Deep Learning (Learning Phase)
-
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge\&logo=tensorflow)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge\&logo=keras)
-
-
-### 🧠 Core Computer Science
-
-- Data Structures and Algorithms
-- Object-Oriented Programming
-- Database Management Systems
-- SQL and REST APIs
-- Data Preprocessing and Feature Engineering
-
----
-
-## 🧩 Competitive Programming
-
-<p align="center">
-  <a href="https://leetcode.com/u/Ayushshukla67">
-    <img src="https://img.shields.io/badge/LeetCode-200%2B%20Problems-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode — 200+ Problems"/>
-  </a>
-  <a href="https://www.codechef.com/users/ayush_shukla9">
-    <img src="https://img.shields.io/badge/CodeChef-200%2B%20Problems-5B4638?style=for-the-badge&logo=codechef&logoColor=white" alt="CodeChef — 200+ Problems"/>
-  </a>
-</p>
-
----
-## 📈 GitHub Analytics
-
-<div align="center">
-
-  <p align="center">
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ayushshukla45&theme=github_dark" width="31%" alt="Repositories per language" />
-    <img src="./profile/activity-overview.svg" width="31%" alt="GitHub activity overview" />
-  </p>
-
-  <img src="https://streak-stats.demolab.com/?user=ayushshukla45&hide_border=false&background=0D1117&ring=B392F0&fire=B392F0&currStreakLabel=B392F0&currStreakNum=C9D1D9&sideNums=C9D1D9&sideLabels=C9D1D9&dates=C9D1D9&stroke=30363D" alt="GitHub contribution streak" height="170" />
-
-</div>
-
----
-
-## 🐍 Contribution Activity
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ayushshukla45/ayushshukla45/output/snake.svg" alt="GitHub contribution snake animation" width="100%" />
-</p>
-
----
-
-
-
----
-
-## 🎯 Current Focus
-
-- 🚀 Building projects that demonstrate practical software engineering skills
-- 🤖 Learning deep learning architectures and applied machine learning
-- 📊 Strengthening data analysis and model evaluation skills
-- 🧩 Improving DSA and competitive programming performance
-- 💼 Preparing for software development and AI/ML internship opportunities
-
--
-
-## 💬 Random Dev Quote
-
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight)
-
-
-<a href="mailto:urayushshukla@gmail.com">
-  <img src="https://img.shields.io/badge/EMAIL-GET%20IN%20TOUCH-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Ayush"/>
-</a>
-<p align="center">
-  <i>Building, learning, and improving — one project at a time.</i>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.gif" /><img alt="git push origin main — Everything up-to-date" src="./profile/cards/footer-dark.gif" width="100%" /></picture></p>
 

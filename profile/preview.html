@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ayushshukla45 — Square Profile Preview</title>
+<style>
+  body { margin: 0; font-family: ui-monospace, Menlo, monospace; background: #0d1117; color: #f0f6fc; transition: background .2s, color .2s; }
+  body.light { background: #ffffff; color: #1f2328; }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 12px; align-items: center; padding: 12px 24px; background: rgba(13,17,23,.92); border-bottom: 1px solid #30363d; }
+  body.light .bar { background: rgba(255,255,255,.94); border-color: #d0d7de; }
+  button { padding: 6px 12px; border-radius: 6px; border: 1px solid #30363d; background: #21262d; color: #f0f6fc; cursor: pointer; font: inherit; }
+  body.light button { background: #f6f8fa; color: #1f2328; border-color: #d0d7de; }
+  .readme { max-width: 896px; margin: 28px auto; padding: 24px; border: 1px solid #30363d; border-radius: 8px; display: flex; flex-direction: column; gap: 12px; }
+  body.light .readme { border-color: #d0d7de; }
+  .pair { display: flex; justify-content: space-between; gap: 1.5%; flex-wrap: wrap; }
+  .links { display: flex; justify-content: space-between; gap: 1.5%; flex-wrap: wrap; }
+  .slot img { width: 100%; display: block; border-radius: 8px; }
+  .meta { font-size: 12px; opacity: .75; margin-left: auto; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <strong>GitHub README Width Preview (896px)</strong>
+    <button onclick="setTheme('dark')">Dark Mode</button>
+    <button onclick="setTheme('light')">Light Mode</button>
+    <button onclick="setExt('gif')">Animated GIFs</button>
+    <button onclick="setExt('svg')">Static / CSS SVGs</button>
+    <span class="meta" id="info">Mode: dark | Format: gif (16 cards)</span>
+  </div>
+  <main class="readme">
+    <div class="slot" style="width:100%"><picture><img class="card-img" data-id="header" src="cards/header-dark.gif" alt="Header"/></picture></div>
+    <div class="slot" style="width:100%"><picture><img class="card-img" data-id="about" src="cards/about-dark.gif" alt="About"/></picture></div>
+    <div class="slot" style="width:100%"><picture><img class="card-img" data-id="stack" src="cards/stack-dark.gif" alt="Stack"/></picture></div>
+    <div class="pair">
+      <div class="slot" style="width:49%"><picture><img class="card-img" data-id="stats" src="cards/stats-dark.gif" alt="Stats"/></picture></div>
+      <div class="slot" style="width:49%"><picture><img class="card-img" data-id="languages" src="cards/languages-dark.gif" alt="Languages"/></picture></div>
+    </div>
+    <div class="slot" style="width:100%"><picture><img class="card-img" data-id="streak" src="cards/streak-dark.gif" alt="Streak"/></picture></div>
+    <div class="slot" style="width:100%"><picture><img class="card-img" data-id="projects-heading" src="cards/projects-heading-dark.gif" alt="Projects Heading"/></picture></div>
+    <div class="pair">
+      <div class="slot" style="width:49%"><picture><img class="card-img" data-id="project-1" src="cards/project-1-dark.gif" alt="Project 1"/></picture></div>
+      <div class="slot" style="width:49%"><picture><img class="card-img" data-id="project-2" src="cards/project-2-dark.gif" alt="Project 2"/></picture></div>
+    </div>
+    <div class="pair">
+      <div class="slot" style="width:49%"><picture><img class="card-img" data-id="project-3" src="cards/project-3-dark.gif" alt="Project 3"/></picture></div>
+      <div class="slot" style="width:49%"><picture><img class="card-img" data-id="project-4" src="cards/project-4-dark.gif" alt="Project 4"/></picture></div>
+    </div>
+    <div class="links">
+      <div class="slot" style="width:23.5%"><picture><img class="card-img" data-id="links-1" src="cards/links-1-dark.gif" alt="Link 1"/></picture></div>
+      <div class="slot" style="width:23.5%"><picture><img class="card-img" data-id="links-2" src="cards/links-2-dark.gif" alt="Link 2"/></picture></div>
+      <div class="slot" style="width:23.5%"><picture><img class="card-img" data-id="links-3" src="cards/links-3-dark.gif" alt="Link 3"/></picture></div>
+      <div class="slot" style="width:23.5%"><picture><img class="card-img" data-id="links-4" src="cards/links-4-dark.gif" alt="Link 4"/></picture></div>
+    </div>
+    <div class="slot" style="width:100%"><picture><img class="card-img" data-id="footer" src="cards/footer-dark.gif" alt="Footer"/></picture></div>
+  </main>
+  <script>
+    let curTheme = 'dark', curExt = 'gif';
+    function update() {
+      for (const img of document.querySelectorAll('.card-img')) {
+        const id = img.dataset.id;
+        img.src = 'cards/' + id + '-' + curTheme + '.' + curExt;
+      }
+      document.body.className = curTheme === 'light' ? 'light' : '';
+      document.getElementById('info').textContent = 'Mode: ' + curTheme + ' | Format: ' + curExt;
+    }
+    function setTheme(t) { curTheme = t; update(); }
+    function setExt(e) { curExt = e; update(); }
+  </script>
+</body>
+</html>
