@@ -4,7 +4,9 @@
     "name": "AYUSH",
     "role": "Computer Science Student | Software Developer | AI/ML Learner",
     "location": "India",
-    "avatar": "profile/avatar.jpg"
+    "avatar": "profile/avatar.jpg",
+    "avatarDark": "profile/avatar-dark.png",
+    "avatarLight": "profile/avatar-light.png"
   },
   "palette": {
     "dark": {
@@ -69,7 +71,7 @@
       {
         "marker": "m01",
         "tag": "EDU",
-        "text": "B.Tech CSE @ SRM University AP (8.8 CGPA, 4th sem) | UIMO & NSTSE ranker",
+        "text": "B.Tech CSE @ SRM AP (8.8 CGPA, 4th sem) | UIMO AIR 843, NSTSE AIR 1948",
         "date": "SRM AP"
       }
     ]
@@ -152,7 +154,7 @@
     },
     {
       "label": "Portfolio",
-      "sublabel": "ayushshukla45.vercel.app",
+      "sublabel": "Portfolio",
       "url": "https://ayushshukla45-github-io.vercel.app/",
       "icon": "portfolio"
     }
