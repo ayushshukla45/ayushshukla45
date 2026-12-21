@@ -2,7 +2,7 @@
   "username": "ayushshukla45",
   "header": {
     "name": "AYUSH",
-    "role": "Computer Science Student | Software Developer | AI/ML Learner",
+    "role": "Computer Science Student | Software Developer | AI/ML Engineer",
     "location": "India",
     "avatar": "profile/avatar.jpg",
     "avatarDark": "profile/avatar-dark.png",
@@ -19,8 +19,22 @@
       "empty": "#24100F",
       "accent": "#E1141A",
       "highlight": "#FF5A5E",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-      "portraitShades": ["#3A0B0F", "#5A0D12", "#7D1016", "#A41319", "#C9141A", "#E1141A", "#FF5A5E"]
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ],
+      "portraitShades": [
+        "#3A0B0F",
+        "#5A0D12",
+        "#7D1016",
+        "#A41319",
+        "#C9141A",
+        "#E1141A",
+        "#FF5A5E"
+      ]
     },
     "light": {
       "card": "#FBF3EC",
@@ -32,8 +46,22 @@
       "empty": "#F1E2DD",
       "accent": "#E1141A",
       "highlight": "#9A0B10",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-      "portraitShades": ["#F7CFC9", "#F3A9A0", "#EC7C73", "#E1141A", "#C01016", "#9A0B10", "#6B0609"]
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ],
+      "portraitShades": [
+        "#F7CFC9",
+        "#F3A9A0",
+        "#EC7C73",
+        "#E1141A",
+        "#C01016",
+        "#9A0B10",
+        "#6B0609"
+      ]
     }
   },
   "about": {
@@ -79,22 +107,70 @@
     ]
   },
   "stack": [
-    { "name": "C", "icon": "siC" },
-    { "name": "C++", "icon": "siCplusplus" },
-    { "name": "Python", "icon": "siPython" },
-    { "name": "HTML5", "icon": "siHtml5" },
-    { "name": "CSS", "icon": "siCss" },
-    { "name": "JavaScript", "icon": "siJavascript" },
-    { "name": "TypeScript", "icon": "siTypescript" },
-    { "name": "React", "icon": "siReact" },
-    { "name": "Node.js", "icon": "siNodedotjs" },
-    { "name": "Express", "icon": "siExpress" },
-    { "name": "MongoDB", "icon": "siMongodb" },
-    { "name": "MySQL", "icon": "siMysql" },
-    { "name": "Tailwind", "icon": "siTailwindcss" },
-    { "name": "Scikit-Learn", "icon": "siScikitlearn" },
-    { "name": "Pandas", "icon": "siPandas" },
-    { "name": "Git", "icon": "siGit" }
+    {
+      "name": "C",
+      "icon": "siC"
+    },
+    {
+      "name": "C++",
+      "icon": "siCplusplus"
+    },
+    {
+      "name": "Python",
+      "icon": "siPython"
+    },
+    {
+      "name": "HTML5",
+      "icon": "siHtml5"
+    },
+    {
+      "name": "CSS",
+      "icon": "siCss"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "siJavascript"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "siTypescript"
+    },
+    {
+      "name": "React",
+      "icon": "siReact"
+    },
+    {
+      "name": "Node.js",
+      "icon": "siNodedotjs"
+    },
+    {
+      "name": "Express",
+      "icon": "siExpress"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "siMongodb"
+    },
+    {
+      "name": "MySQL",
+      "icon": "siMysql"
+    },
+    {
+      "name": "Tailwind",
+      "icon": "siTailwindcss"
+    },
+    {
+      "name": "Scikit-Learn",
+      "icon": "siScikitlearn"
+    },
+    {
+      "name": "Pandas",
+      "icon": "siPandas"
+    },
+    {
+      "name": "Git",
+      "icon": "siGit"
+    }
   ],
   "projects": [
     {
@@ -104,7 +180,11 @@
       "description": "Interactive React & TypeScript financial dashboard with Recharts analytics and strict Admin/Viewer RBAC.",
       "language": "TypeScript",
       "languageColor": "#3178C6",
-      "tags": ["React 19", "Recharts", "RBAC"]
+      "tags": [
+        "React 19",
+        "Recharts",
+        "RBAC"
+      ]
     },
     {
       "name": "Rentie",
@@ -113,7 +193,11 @@
       "description": "Full-stack MERN clothing rental platform featuring responsive Tailwind CSS UI and booking workflows.",
       "language": "JavaScript",
       "languageColor": "#F7DF1E",
-      "tags": ["MERN", "Tailwind CSS", "REST API"]
+      "tags": [
+        "MERN",
+        "Tailwind CSS",
+        "REST API"
+      ]
     },
     {
       "name": "Academic Performance Predictor",
@@ -122,7 +206,11 @@
       "description": "ML GPA prediction web app trained on 2,392 student records using Random Forest and Streamlit.",
       "language": "Python",
       "languageColor": "#3776AB",
-      "tags": ["scikit-learn", "Streamlit", "ML"]
+      "tags": [
+        "scikit-learn",
+        "Streamlit",
+        "ML"
+      ]
     },
     {
       "name": "Minimalist Companion App",
@@ -132,7 +220,12 @@
       "description": "A minimalist skincare companion web app that guides users through skin assessment, displays results, recommends products and helps build personalized skincare routines.",
       "language": "TypeScript",
       "languageColor": "#3178C6",
-      "tags": ["React", "TypeScript", "Tailwind CSS", "Vite"]
+      "tags": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vite"
+      ]
     }
   ],
   "links": [
@@ -178,8 +271,14 @@
       "NSTSE AIR 1948"
     ],
     "codingProfiles": [
-      { "name": "LeetCode (200+ Problems)", "url": "https://leetcode.com/u/Ayushshukla67" },
-      { "name": "CodeChef (200+ Problems)", "url": "https://www.codechef.com/users/ayush_shukla9" }
+      {
+        "name": "LeetCode (200+ Problems)",
+        "url": "https://leetcode.com/u/Ayushshukla67"
+      },
+      {
+        "name": "CodeChef (200+ Problems)",
+        "url": "https://www.codechef.com/users/ayush_shukla9"
+      }
     ]
   }
 }
