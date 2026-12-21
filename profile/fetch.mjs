@@ -16,6 +16,9 @@ query ($login: String!, $from: DateTime!, $to: DateTime!) {
     followers {
       totalCount
     }
+    pullRequests(first: 1) {
+      totalCount
+    }
     repositories(
       first: 100
       ownerAffiliations: OWNER
@@ -224,7 +227,7 @@ async function main() {
       commits: contrib.totalCommitContributions ?? 0,
       privateContributions: contrib.restrictedContributionsCount ?? 0,
       repoCreations: contrib.totalRepositoryContributions ?? 0,
-      prs: contrib.totalPullRequestContributions ?? 0,
+      prs: user.pullRequests?.totalCount ?? 0,
       issues: contrib.totalIssueContributions ?? 0,
       stars,
       repos: user.repositories?.totalCount ?? repos.length,
