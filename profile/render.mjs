@@ -20,6 +20,7 @@ const CONFIG_PATH = path.join(__dirname, "config.json");
 const DATA_PATH = path.join(__dirname, "data", "github.json");
 const CARDS_DIR = path.join(__dirname, "cards");
 const PREVIEW_PATH = path.join(__dirname, "preview.html");
+const README_PATH = path.join(ROOT, "README.md");
 
 const CYCLE = 12.0;
 
@@ -666,6 +667,37 @@ function buildFooterCard(config, mode, t = null) {
   };
 }
 
+function pictureTag(id, alt, width) {
+  return (
+    `<picture>` +
+    `<source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${id}-dark.gif" />` +
+    `<source media="(prefers-color-scheme: light)" srcset="./profile/cards/${id}-light.gif" />` +
+    `<img alt="${escapeXml(alt)}" src="./profile/cards/${id}-dark.gif" width="${width}" />` +
+    `</picture>`
+  );
+}
+
+function buildReadme(config) {
+  const name = config.header.name;
+  const p = config.projects;
+  const l = config.links;
+  const linkedPic = (url, id, alt, width) => `<a href="${escapeXml(url)}">${pictureTag(id, alt, width)}</a>`;
+
+  return [
+    `<p align="center">${pictureTag("header", `${name} — ${config.header.role}`, "100%")}</p>`,
+    `<p align="center">${pictureTag("about", `${name} profile milestone timeline`, "100%")}</p>`,
+    `<p align="center">${pictureTag("stack", `${name} technical stack`, "100%")}</p>`,
+    `<p align="center">${pictureTag("stats", `${config.username} GitHub statistics`, "49%")}${pictureTag("languages", `${config.username} programming languages`, "49%")}</p>`,
+    `<p align="center">${pictureTag("streak", `${config.username} 52-week contribution streak`, "100%")}</p>`,
+    `<p align="center">${pictureTag("projects-heading", "Featured projects heading", "100%")}</p>`,
+    `<p align="center">${linkedPic(p[0].url, "project-1", `${p[0].name} — ${p[0].language}`, "49%")}${linkedPic(p[1].url, "project-2", `${p[1].name} — ${p[1].language}`, "49%")}</p>`,
+    `<p align="center">${linkedPic(p[2].url, "project-3", `${p[2].name} — ${p[2].language}`, "49%")}${linkedPic(p[3].url, "project-4", `${p[3].name} — ${p[3].language}`, "49%")}</p>`,
+    `<p align="center">${linkedPic(l[0].url, "links-1", `${l[0].label} (${l[0].sublabel})`, "23%")}${linkedPic(l[1].url, "links-2", `${l[1].label} (${l[1].sublabel})`, "23%")}${linkedPic(l[2].url, "links-3", `${l[2].label} (${l[2].sublabel})`, "23%")}${linkedPic(l[3].url, "links-4", `${l[3].label}`, "23%")}</p>`,
+    `<p align="center">${pictureTag("footer", "git push origin main — Everything up-to-date", "100%")}</p>`,
+    "",
+  ].join("\n\n");
+}
+
 function buildPreviewHtml(cardsMeta) {
   const row = (label, id, widthPct = "100%") =>
     `<div class="slot" style="width:${widthPct}">` +
@@ -816,7 +848,8 @@ async function main() {
   }
 
   await fsp.writeFile(PREVIEW_PATH, buildPreviewHtml(specs), "utf8");
-  console.log(`Rendered ${report.length} SVG variants${skipGifs ? "" : " + animated GIFs"} (sample=${data.sample}):`);
+  await fsp.writeFile(README_PATH, buildReadme(config), "utf8");
+  console.log(`Rendered ${report.length} SVG variants${skipGifs ? "" : " + animated GIFs"} and updated README.md (sample=${data.sample}):`);
   for (const item of report) {
     console.log(`  ${item.file.padEnd(24)} SVG=${item.svgKB}KB  GIF=${item.gifKB}KB`);
   }
