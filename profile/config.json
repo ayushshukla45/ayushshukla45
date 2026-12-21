@@ -13,8 +13,9 @@
       "card": "#140A0B",
       "tile": "#1C0E10",
       "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondary": "#A98F8B",
+      "text": "#FFF8F5",
+      "secondary": "#DECFCB",
+      "bodyMuted": "#EFE4E1",
       "empty": "#24100F",
       "accent": "#E1141A",
       "highlight": "#FF5A5E",
@@ -25,8 +26,9 @@
       "card": "#FBF3EC",
       "tile": "#F3E7E1",
       "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondary": "#7A5E5A",
+      "text": "#140607",
+      "secondary": "#523A38",
+      "bodyMuted": "#3D2725",
       "empty": "#F1E2DD",
       "accent": "#E1141A",
       "highlight": "#9A0B10",
@@ -153,10 +155,10 @@
       "icon": "siGmail"
     },
     {
-      "label": "Portfolio",
-      "sublabel": "Portfolio",
-      "url": "https://ayushshukla45-github-io.vercel.app/",
-      "icon": "portfolio"
+      "label": "LeetCode",
+      "sublabel": "@Ayushshukla67",
+      "url": "https://leetcode.com/u/Ayushshukla67/",
+      "icon": "siLeetcode"
     }
   ],
   "verifiedHighlights": {

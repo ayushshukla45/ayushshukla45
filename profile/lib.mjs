@@ -61,26 +61,35 @@ export function escapeXml(value) {
     .replaceAll("'", "&apos;");
 }
 
-function hexLuminance(hex) {
+function hexToRgb(hex) {
   const clean = hex.replace("#", "");
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function hexLuminance(hex) {
+  const [r, g, b] = hexToRgb(hex);
   return 0.299 * r + 0.587 * g + 0.114 * b;
 }
 
 function resolveIconColor(hex, mode) {
+  const upper = hex.toUpperCase();
   const lum = hexLuminance(hex);
-  if (mode === "dark" && lum < 85) {
-    if (hex.toUpperCase() === "0A0A0A" || hex.toUpperCase() === "181717") return "#FBF3EC";
-    if (hex.toUpperCase() === "150458") return "#8EA2FF";
-    return "#FF8A8E";
+  if (mode === "dark") {
+    if (upper === "0A0A0A" || upper === "181717") return "#FFFFFF";
+    if (upper === "150458") return "#98AAFF";
+    if (upper === "4479A1") return "#6EB2E0";
+    if (lum < 85) return "#FF8A8E";
   }
   if (mode === "light") {
-    if (hex.toUpperCase() === "A8B9CC") return "#4B6482";
+    if (upper === "A8B9CC") return "#4B6482";
+    if (upper === "FFA116") return "#D97706";
     if (lum > 205) {
-      if (hex.toUpperCase() === "F7DF1E") return "#B48600";
-      if (hex.toUpperCase() === "61DAFB") return "#0088B8";
+      if (upper === "F7DF1E") return "#B48600";
+      if (upper === "61DAFB") return "#0088B8";
     }
   }
   return `#${hex}`;
@@ -106,38 +115,38 @@ export function renderIcon(iconKey, mode, x, y, size) {
 }
 
 /**
- * Load JetBrains Mono fonts and prepare both subsetted woff2 embedder + temp TTF files for Resvg.
+ * Load JetBrains Mono (500 Medium & 700 Bold) and prepare both subsetted woff2 embedder + temp TTF files for Resvg.
  */
 export async function initFontSystem(rootDir) {
-  const woff400 = await fsp.readFile(path.join(rootDir, "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff"));
+  const woff500 = await fsp.readFile(path.join(rootDir, "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff"));
   const woff700 = await fsp.readFile(path.join(rootDir, "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff"));
-  const woff2_400 = await fsp.readFile(path.join(rootDir, "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2"));
+  const woff2_500 = await fsp.readFile(path.join(rootDir, "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2"));
   const woff2_700 = await fsp.readFile(path.join(rootDir, "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2"));
 
   const allAscii = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~–—·•→↗";
   const tmpDir = path.join(os.tmpdir(), "ayush-profile-fonts");
   await fsp.mkdir(tmpDir, { recursive: true });
-  const ttf400Path = path.join(tmpDir, "jetbrains-mono-400.ttf");
+  const ttf500Path = path.join(tmpDir, "jetbrains-mono-500.ttf");
   const ttf700Path = path.join(tmpDir, "jetbrains-mono-700.ttf");
-  await fsp.writeFile(ttf400Path, await subsetFont(woff400, allAscii, { targetFormat: "truetype" }));
+  await fsp.writeFile(ttf500Path, await subsetFont(woff500, allAscii, { targetFormat: "truetype" }));
   await fsp.writeFile(ttf700Path, await subsetFont(woff700, allAscii, { targetFormat: "truetype" }));
 
   const woff2Cache = new Map();
   async function getSubsetCss(text) {
     const unique = [...new Set(`${text} `)].sort().join("");
     if (woff2Cache.has(unique)) return woff2Cache.get(unique);
-    const [b400, b700] = await Promise.all([
-      subsetFont(woff2_400, unique, { targetFormat: "woff2" }),
+    const [b500, b700] = await Promise.all([
+      subsetFont(woff2_500, unique, { targetFormat: "woff2" }),
       subsetFont(woff2_700, unique, { targetFormat: "woff2" }),
     ]);
     const css =
-      `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,${b400.toString("base64")}') format('woff2');}` +
+      `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;src:url('data:font/woff2;base64,${b500.toString("base64")}') format('woff2');}` +
       `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,${b700.toString("base64")}') format('woff2');}`;
     woff2Cache.set(unique, css);
     return css;
   }
 
-  return { fontFiles: [ttf400Path, ttf700Path], getSubsetCss };
+  return { fontFiles: [ttf500Path, ttf700Path], getSubsetCss };
 }
 
 /**
@@ -237,7 +246,7 @@ export function getSampleGitHubData(username) {
   return {
     username,
     sample: true,
-    stats: { commits: 312, prs: 14, issues: 8, stars: 19, repos: 12 },
+    stats: { contributions: 420, commits: 312, prs: 14, issues: 8, stars: 19, repos: 12 },
     languages: [
       { name: "TypeScript", percent: 38.4 },
       { name: "JavaScript", percent: 26.2 },
@@ -313,9 +322,10 @@ export function validateSvg(svg, label) {
 }
 
 /**
- * Build a 12s animated GIF (2s build, 8s hold, 2s clear) from a frame SVG callback.
+ * Build a 12s animated GIF (2s build, 8s hold, 2s clear) at full native card resolution
+ * with a 128-color palette that pins exact text & theme colors so typography stays sharp.
  */
-export async function renderAnimatedGif({ svgAt, width, height, fontFiles, outPath }) {
+export async function renderAnimatedGif({ svgAt, width, height, fontFiles, outPath, pinnedHexes = [] }) {
   const schedule = [];
   // 0.0s .. 2.0s build: 16 frames x 125ms
   for (let i = 0; i < 16; i++) {
@@ -327,14 +337,6 @@ export async function renderAnimatedGif({ svgAt, width, height, fontFiles, outPa
   for (let i = 0; i < 8; i++) {
     schedule.push({ t: 10.0 + (i * 2.0) / 7, delay: 250 });
   }
-
-  const targetWidth = Math.min(width, 960);
-  const scale = targetWidth / width;
-  const outW = Math.round(width * scale);
-  const outH = Math.round(height * scale);
-
-  const scaleSvg = (rawSvg) =>
-    scale < 1 ? rawSvg.replace(`width="${width}" height="${height}"`, `width="${outW}" height="${outH}"`) : rawSvg;
 
   const resvgOpts = {
     font: {
@@ -348,9 +350,9 @@ export async function renderAnimatedGif({ svgAt, width, height, fontFiles, outPa
   };
 
   // Cache pixels getter once per RenderedImage (pixels is an N-API getter returning a new Buffer on each access)
-  const holdPix = new Resvg(scaleSvg(svgAt(5.0)), resvgOpts).render().pixels;
-  const midPix = new Resvg(scaleSvg(svgAt(1.0)), resvgOpts).render().pixels;
-  const stride = 8;
+  const holdPix = new Resvg(svgAt(5.0), resvgOpts).render().pixels;
+  const midPix = new Resvg(svgAt(1.0), resvgOpts).render().pixels;
+  const stride = 3;
   const countA = Math.floor(holdPix.length / (4 * stride));
   const countB = Math.floor(midPix.length / (4 * stride));
   const samplePixels = new Uint8Array((countA + countB) * 4);
@@ -370,13 +372,19 @@ export async function renderAnimatedGif({ svgAt, width, height, fontFiles, outPa
     samplePixels[dst + 2] = midPix[src + 2];
     samplePixels[dst + 3] = midPix[src + 3];
   }
-  const palette = quantize(samplePixels, 48);
+
+  const pinned = [...new Set(pinnedHexes.filter(Boolean))].map(hexToRgb);
+  const palette = quantize(samplePixels, Math.max(32, 128 - pinned.length));
+  for (const rgb of pinned) {
+    if (palette.length < 128) palette.push(rgb);
+    else palette[palette.length - 1] = rgb;
+  }
 
   const gif = GIFEncoder();
   for (const step of schedule) {
-    const pix = step.t === 5.0 ? holdPix : new Resvg(scaleSvg(svgAt(step.t)), resvgOpts).render().pixels;
+    const pix = step.t === 5.0 ? holdPix : new Resvg(svgAt(step.t), resvgOpts).render().pixels;
     const index = applyPalette(pix, palette);
-    gif.writeFrame(index, outW, outH, { palette, delay: step.delay, repeat: 0 });
+    gif.writeFrame(index, width, height, { palette, delay: step.delay, repeat: 0 });
   }
   gif.finish();
   await fsp.writeFile(outPath, gif.bytes());
