@@ -220,7 +220,10 @@ async function main() {
     username: user.login,
     sample: false,
     stats: {
+      contributions: contrib.contributionCalendar?.totalContributions ?? 0,
       commits: contrib.totalCommitContributions ?? 0,
+      privateContributions: contrib.restrictedContributionsCount ?? 0,
+      repoCreations: contrib.totalRepositoryContributions ?? 0,
       prs: contrib.totalPullRequestContributions ?? 0,
       issues: contrib.totalIssueContributions ?? 0,
       stars,

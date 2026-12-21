@@ -48,7 +48,7 @@ function cardWrapper(width, height, pal, fontCss, extraCss, body, title) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(title)}">` +
     `<title>${escapeXml(title)}</title>` +
     `<style><![CDATA[${fontCss}` +
-    `text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}` +
+    `text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;}` +
     `@keyframes sqPop{0%,100%{opacity:0.12;}16%,83.3%{opacity:1;}96%{opacity:0.12;}}` +
     `@keyframes sqFlip{0%,100%{opacity:0.15;transform:scaleX(0.1);}16%,83.3%{opacity:1;transform:scaleX(1);}96%{opacity:0.15;transform:scaleX(0.1);}}` +
     `@keyframes sqDrop{0%,100%{opacity:0.12;transform:translateY(-14px);}16%,83.3%{opacity:1;transform:translateY(0);}96%{opacity:0.12;transform:translateY(-14px);}}` +
@@ -61,17 +61,17 @@ function cardWrapper(width, height, pal, fontCss, extraCss, body, title) {
 
 function cardHeaderBar(width, pal, title, subtitle, sample = false) {
   let out =
-    `<rect x="26" y="20" width="11" height="11" rx="2.5" fill="${pal.accent}"/>` +
-    `<text x="46" y="30" font-size="15" font-weight="700" fill="${pal.text}">${escapeXml(title)}</text>` +
-    `<text x="${46 + title.length * 10.5 + 14}" y="30" font-size="13" fill="${pal.secondary}">${escapeXml(subtitle)}</text>`;
+    `<rect x="26" y="19" width="12" height="12" rx="2.5" fill="${pal.accent}"/>` +
+    `<text x="48" y="30" font-size="16.5" font-weight="700" fill="${pal.text}">${escapeXml(title)}</text>` +
+    `<text x="${48 + title.length * 11 + 14}" y="30" font-size="14" font-weight="500" fill="${pal.secondary}">${escapeXml(subtitle)}</text>`;
   if (sample) {
-    const bw = 96;
+    const bw = 104;
     const bx = width - 26 - bw;
     out +=
-      `<rect x="${bx}" y="15" width="${bw}" height="22" rx="6" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>` +
-      `<text x="${bx + bw / 2}" y="30" font-size="11" text-anchor="middle" fill="${pal.secondary}">Sample data</text>`;
+      `<rect x="${bx}" y="14" width="${bw}" height="24" rx="6" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>` +
+      `<text x="${bx + bw / 2}" y="30" font-size="12" font-weight="700" text-anchor="middle" fill="${pal.bodyMuted}">Sample data</text>`;
   }
-  out += `<line x1="26" y1="50" x2="${width - 26}" y2="50" stroke="${pal.border}" stroke-width="1"/>`;
+  out += `<line x1="26" y1="52" x2="${width - 26}" y2="52" stroke="${pal.border}" stroke-width="1"/>`;
   return out;
 }
 
@@ -182,9 +182,9 @@ function buildHeaderCard(config, portraits, mode, t = null) {
   }
 
   // Role and location
-  body += `<text x="424" y="320" font-size="18.5" font-weight="700" fill="${pal.text}">${escapeXml(config.header.role)}</text>`;
-  body += `<rect x="424" y="344" width="9" height="9" rx="2.2" fill="${pal.accent}"/>`;
-  body += `<text x="442" y="353" font-size="15" fill="${pal.secondary}">${escapeXml(config.header.location)}</text>`;
+  body += `<text x="424" y="320" font-size="20" font-weight="700" fill="${pal.text}">${escapeXml(config.header.role)}</text>`;
+  body += `<rect x="424" y="344" width="10" height="10" rx="2.2" fill="${pal.accent}"/>`;
+  body += `<text x="444" y="354" font-size="16.5" font-weight="500" fill="${pal.secondary}">${escapeXml(config.header.location)}</text>`;
 
   const textChars = `${config.header.role}${config.header.location}`;
   return {
@@ -225,18 +225,18 @@ function buildAboutCard(config, mode, t = null) {
 
     chars += `${entry.marker}${entry.tag}${entry.text}${entry.date}`;
     const nodeFill = i === 0 ? pal.accent : pal.card;
-    const tagW = Math.max(46, entry.tag.length * 7.8 + 14);
+    const tagW = Math.max(50, entry.tag.length * 8.2 + 16);
 
     body += `<g${opAttr}${cls}>`;
     if (i === 0) {
       body += `<circle cx="${lineX}" cy="${cy}" r="9" fill="${pal.accent}" opacity="0.22"/>`;
     }
     body += `<circle cx="${lineX}" cy="${cy}" r="5.2" fill="${nodeFill}" stroke="${pal.accent}" stroke-width="2"/>`;
-    body += `<text x="72" y="${cy + 4}" font-size="13" font-weight="700" fill="${pal.accent}">${escapeXml(entry.marker)}</text>`;
-    body += `<rect x="114" y="${cy - 11}" width="${tagW}" height="20" rx="5" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>`;
-    body += `<text x="${114 + tagW / 2}" y="${cy + 3}" font-size="11" font-weight="700" text-anchor="middle" fill="${pal.highlight}">${escapeXml(entry.tag)}</text>`;
-    body += `<text x="${126 + tagW}" y="${cy + 4}" font-size="13.5" fill="${pal.text}">${escapeXml(entry.text)}</text>`;
-    body += `<text x="${W - 34}" y="${cy + 4}" font-size="13" text-anchor="end" fill="${pal.secondary}">${escapeXml(entry.date)}</text>`;
+    body += `<text x="72" y="${cy + 5}" font-size="14" font-weight="700" fill="${pal.accent}">${escapeXml(entry.marker)}</text>`;
+    body += `<rect x="114" y="${cy - 11}" width="${tagW}" height="22" rx="5" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>`;
+    body += `<text x="${114 + tagW / 2}" y="${cy + 4}" font-size="12" font-weight="700" text-anchor="middle" fill="${pal.highlight}">${escapeXml(entry.tag)}</text>`;
+    body += `<text x="${130 + tagW}" y="${cy + 5}" font-size="14.5" font-weight="500" fill="${pal.text}">${escapeXml(entry.text)}</text>`;
+    body += `<text x="${W - 34}" y="${cy + 5}" font-size="13.5" font-weight="500" text-anchor="end" fill="${pal.secondary}">${escapeXml(entry.date)}</text>`;
     body += `</g>`;
   });
 
@@ -278,8 +278,8 @@ function buildStackCard(config, mode, t = null) {
 
     body += `<g${txAttr}${opAttr}${cls}>`;
     body += `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>`;
-    body += renderIcon(tool.icon, mode, cx - 19, y + 22, 38);
-    body += `<text x="${cx}" y="${y + 92}" font-size="12.5" font-weight="700" text-anchor="middle" fill="${pal.text}">${escapeXml(tool.name)}</text>`;
+    body += renderIcon(tool.icon, mode, cx - 19, y + 20, 38);
+    body += `<text x="${cx}" y="${y + 93}" font-size="13.5" font-weight="700" text-anchor="middle" fill="${pal.text}">${escapeXml(tool.name)}</text>`;
     body += `</g>`;
   });
 
@@ -302,7 +302,7 @@ function buildStatsCard(config, data, mode, t = null) {
   let body = cardHeaderBar(W, pal, "stats", subtitle, data.sample);
 
   const metrics = [
-    { label: "Commits", value: data.stats.commits },
+    { label: "Contribs", value: data.stats.contributions ?? data.stats.commits },
     { label: "PRs", value: data.stats.prs },
     { label: "Issues", value: data.stats.issues },
     { label: "Stars", value: data.stats.stars },
@@ -340,8 +340,8 @@ function buildStatsCard(config, data, mode, t = null) {
     const numProg = frameProgress(t, mi * 0.1 + 0.25, 0.25);
     const numOp = numProg < 1 ? ` opacity="${numProg.toFixed(2)}"` : "";
     const numCls = t === null ? ` class="anim" style="animation:sqPop ${CYCLE}s linear ${(mi * 0.18 + 0.35).toFixed(2)}s both infinite"` : "";
-    body += `<text x="${cx}" y="${topY.toFixed(1)}" font-size="18" font-weight="700" text-anchor="middle" fill="${pal.text}"${numOp}${numCls}>${m.value}</text>`;
-    body += `<text x="${cx}" y="308" font-size="12.5" text-anchor="middle" fill="${pal.secondary}">${escapeXml(m.label)}</text>`;
+    body += `<text x="${cx}" y="${topY.toFixed(1)}" font-size="20" font-weight="700" text-anchor="middle" fill="${pal.text}"${numOp}${numCls}>${m.value}</text>`;
+    body += `<text x="${cx}" y="309" font-size="14" font-weight="500" text-anchor="middle" fill="${pal.secondary}">${escapeXml(m.label)}</text>`;
   });
 
   return {
@@ -405,9 +405,9 @@ function buildLanguagesCard(config, data, mode, t = null) {
     const col = langColors[i % langColors.length];
     const pctStr = `${item.percent.toFixed(1)}%`;
     chars += `${item.name}${pctStr}`;
-    body += `<rect x="294" y="${ly - 12}" width="14" height="14" rx="3.5" fill="${col}"/>`;
-    body += `<text x="318" y="${ly}" font-size="13.5" font-weight="700" fill="${pal.text}">${escapeXml(item.name)}</text>`;
-    body += `<text x="596" y="${ly}" font-size="13" text-anchor="end" fill="${pal.secondary}">${pctStr}</text>`;
+    body += `<rect x="294" y="${ly - 13}" width="15" height="15" rx="3.5" fill="${col}"/>`;
+    body += `<text x="319" y="${ly}" font-size="15" font-weight="700" fill="${pal.text}">${escapeXml(item.name)}</text>`;
+    body += `<text x="596" y="${ly}" font-size="14.5" font-weight="500" text-anchor="end" fill="${pal.bodyMuted}">${pctStr}</text>`;
   });
 
   return {
@@ -437,7 +437,7 @@ function buildStreakCard(config, data, mode, t = null) {
     FIRST_QUARTILE: pal.squares[1],
     SECOND_QUARTILE: pal.squares[2],
     THIRD_QUARTILE: pal.squares[3],
-    FOURTH_QUARTILE: pal.squares[4],
+    FOURTH_QUARTILE: pal.squares[3],
   };
 
   const cell = 13.6, gap = 3.0, startX = 34, startY = 82;
@@ -460,12 +460,10 @@ function buildStreakCard(config, data, mode, t = null) {
       const isLongest = lIdx !== undefined;
 
       let fill = baseFill;
-      let strokeAttr = "";
       let cls = "";
       if (t === null) {
         if (isLongest) {
           fill = pal.highlight;
-          strokeAttr = ` stroke="${pal.text}" stroke-width="1.1"`;
           const delay = (0.4 + (lIdx / Math.max(1, longestDays.length)) * 1.2).toFixed(2);
           cls = ` class="anim" style="animation:sqPop ${CYCLE}s linear ${delay}s both infinite"`;
         }
@@ -476,27 +474,26 @@ function buildStreakCard(config, data, mode, t = null) {
           const sProg = frameProgress(t, 0.42 + (lIdx / Math.max(1, longestDays.length)) * 0.42, 0.16);
           if (sProg > 0.4) {
             fill = pal.highlight;
-            strokeAttr = ` stroke="${pal.text}" stroke-width="1.1"`;
           }
         }
       }
-      body += `<rect x="${px}" y="${py}" width="${cell}" height="${cell}" rx="2.6" fill="${fill}"${strokeAttr}${cls}/>`;
+      body += `<rect x="${px}" y="${py}" width="${cell}" height="${cell}" rx="2.6" fill="${fill}"${cls}/>`;
     });
   });
 
   // Legend below graph
   const legY = 232;
-  body += `<text x="34" y="${legY + 11}" font-size="11.5" fill="${pal.secondary}">Less</text>`;
+  body += `<text x="34" y="${legY + 11}" font-size="13" font-weight="500" fill="${pal.secondary}">Less</text>`;
   pal.squares.forEach((sq, i) => {
-    body += `<rect x="${74 + i * 17}" y="${legY}" width="12.5" height="12.5" rx="2.4" fill="${sq}"/>`;
+    body += `<rect x="${78 + i * 17}" y="${legY}" width="12.5" height="12.5" rx="2.4" fill="${sq}"/>`;
   });
-  body += `<text x="166" y="${legY + 11}" font-size="11.5" fill="${pal.secondary}">More</text>`;
+  body += `<text x="170" y="${legY + 11}" font-size="13" font-weight="500" fill="${pal.secondary}">More</text>`;
   const rangeStr = `${data.streak.range.start} -> ${data.streak.range.end}`;
-  body += `<text x="904" y="${legY + 11}" font-size="11.5" text-anchor="end" fill="${pal.secondary}">${escapeXml(rangeStr)}</text>`;
+  body += `<text x="904" y="${legY + 11}" font-size="13" font-weight="500" text-anchor="end" fill="${pal.secondary}">${escapeXml(rangeStr)}</text>`;
 
-  // Longest streak indicator badge
-  body += `<rect x="34" y="266" width="12" height="12" rx="2.4" fill="${pal.highlight}" stroke="${pal.text}" stroke-width="1"/>`;
-  body += `<text x="54" y="276" font-size="12" fill="${pal.secondary}">Highlighted squares mark the longest streak</text>`;
+  // Longest streak indicator badge (pure red fill, no white border)
+  body += `<rect x="34" y="266" width="12" height="12" rx="2.4" fill="${pal.highlight}"/>`;
+  body += `<text x="54" y="277" font-size="13" font-weight="500" fill="${pal.secondary}">Highlighted squares mark the longest streak</text>`;
 
   // Right stat boxes
   const fmtRange = (s, e) => (s && e ? `${s} .. ${e}` : "No active run");
@@ -507,12 +504,12 @@ function buildStreakCard(config, data, mode, t = null) {
   ];
   let chars = `streak${subtitle}${data.sample ? "Sample data" : ""}LessMore${rangeStr}Highlighted squares mark the longest streak`;
   boxes.forEach((box, i) => {
-    const bx = 936, by = 76 + i * 72, bw = 310, bh = 62;
+    const bx = 924, by = 76 + i * 72, bw = 322, bh = 62;
     chars += `${box.label}${box.value}${box.sub}`;
     body += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>`;
-    body += `<text x="${bx + 16}" y="${by + 25}" font-size="12" fill="${pal.secondary}">${escapeXml(box.label)}</text>`;
-    body += `<text x="${bx + 16}" y="${by + 48}" font-size="11.5" fill="${pal.secondary}">${escapeXml(box.sub)}</text>`;
-    body += `<text x="${bx + bw - 16}" y="${by + 39}" font-size="20" font-weight="700" text-anchor="end" fill="${i === 2 ? pal.highlight : pal.accent}">${escapeXml(box.value)}</text>`;
+    body += `<text x="${bx + 16}" y="${by + 25}" font-size="13" font-weight="500" fill="${pal.bodyMuted}">${escapeXml(box.label)}</text>`;
+    body += `<text x="${bx + 16}" y="${by + 48}" font-size="11.5" font-weight="500" fill="${pal.secondary}">${escapeXml(box.sub)}</text>`;
+    body += `<text x="${bx + bw - 16}" y="${by + 40}" font-size="20" font-weight="700" text-anchor="end" fill="${i === 2 ? pal.highlight : pal.accent}">${escapeXml(box.value)}</text>`;
   });
 
   return {
@@ -532,9 +529,9 @@ function buildProjectsHeadingCard(config, mode, t = null) {
   const pal = config.palette[mode];
   const subtitle = `${config.projects.length} featured repositories`;
   let body =
-    `<rect x="26" y="26" width="11" height="11" rx="2.5" fill="${pal.accent}"/>` +
-    `<text x="46" y="36" font-size="15" font-weight="700" fill="${pal.text}">projects</text>` +
-    `<text x="134" y="36" font-size="13" fill="${pal.secondary}">${escapeXml(subtitle)}</text>`;
+    `<rect x="26" y="25" width="12" height="12" rx="2.5" fill="${pal.accent}"/>` +
+    `<text x="48" y="36" font-size="16.5" font-weight="700" fill="${pal.text}">projects</text>` +
+    `<text x="144" y="36" font-size="14" font-weight="500" fill="${pal.secondary}">${escapeXml(subtitle)}</text>`;
   for (let i = 0; i < 4; i++) {
     const prog = frameProgress(t, i * 0.15, 0.25);
     const fill = prog > 0.3 ? pal.squares[Math.min(4, i + 1)] : pal.empty;
@@ -560,10 +557,10 @@ function buildProjectCard(config, project, index, mode, t = null) {
   const opAttr = prog < 1 ? ` opacity="${(0.2 + 0.8 * prog).toFixed(2)}"` : "";
   const cls = t === null ? ` class="anim" style="animation:sqPop ${CYCLE}s linear ${(index * 0.25).toFixed(2)}s both infinite"` : "";
 
-  const lines = wrapText(project.description, 72, 4);
+  const lines = wrapText(project.description, 68, 4);
   let body = `<g${opAttr}${cls}>`;
-  body += `<rect x="26" y="24" width="10" height="10" rx="2.5" fill="${pal.accent}"/>`;
-  body += `<text x="44" y="34" font-size="16.5" font-weight="700" fill="${pal.text}">${escapeXml(project.name)}</text>`;
+  body += `<rect x="26" y="24" width="11" height="11" rx="2.5" fill="${pal.accent}"/>`;
+  body += `<text x="46" y="35" font-size="17.5" font-weight="700" fill="${pal.text}">${escapeXml(project.name)}</text>`;
 
   // Subtle decorative 2x2 squares + link arrow in top-right
   for (let sy = 0; sy < 2; sy++) {
@@ -572,22 +569,22 @@ function buildProjectCard(config, project, index, mode, t = null) {
       body += `<rect x="${W - 70 + sx * 11}" y="${20 + sy * 11}" width="8" height="8" rx="2" fill="${sqFill}"/>`;
     }
   }
-  body += `<text x="${W - 26}" y="35" font-size="16" font-weight="700" text-anchor="end" fill="${pal.secondary}">↗</text>`;
+  body += `<text x="${W - 26}" y="35" font-size="17" font-weight="700" text-anchor="end" fill="${pal.secondary}">↗</text>`;
 
   lines.forEach((line, li) => {
-    body += `<text x="26" y="${68 + li * 21}" font-size="13" fill="${pal.secondary}">${escapeXml(line)}</text>`;
+    body += `<text x="26" y="${68 + li * 21}" font-size="13.8" font-weight="500" fill="${pal.bodyMuted}">${escapeXml(line)}</text>`;
   });
 
   // Language dot + tag pills
   body += `<circle cx="32" cy="180" r="5" fill="${project.languageColor}"/>`;
-  body += `<text x="44" y="184" font-size="12.5" font-weight="700" fill="${pal.text}">${escapeXml(project.language)}</text>`;
+  body += `<text x="44" y="185" font-size="13.5" font-weight="700" fill="${pal.text}">${escapeXml(project.language)}</text>`;
 
   let px = 165;
   for (const tag of project.tags.slice(0, 4)) {
-    const pw = Math.round(tag.length * 7.2 + 18);
+    const pw = Math.round(tag.length * 7.8 + 20);
     if (px + pw > W - 24) break;
-    body += `<rect x="${px}" y="168" width="${pw}" height="24" rx="6" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>`;
-    body += `<text x="${px + pw / 2}" y="184" font-size="11.5" text-anchor="middle" fill="${pal.secondary}">${escapeXml(tag)}</text>`;
+    body += `<rect x="${px}" y="168" width="${pw}" height="25" rx="6" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>`;
+    body += `<text x="${px + pw / 2}" y="185" font-size="12.5" font-weight="500" text-anchor="middle" fill="${pal.bodyMuted}">${escapeXml(tag)}</text>`;
     px += pw + 8;
   }
   body += `</g>`;
@@ -615,8 +612,8 @@ function buildLinkCard(config, link, index, mode, t = null) {
   let body = `<g${opAttr}${cls}>`;
   body += `<rect x="18" y="22" width="60" height="60" rx="10" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>`;
   body += renderIcon(link.icon, mode, 33, 37, 30);
-  body += `<text x="92" y="46" font-size="16" font-weight="700" fill="${pal.text}">${escapeXml(link.label)}</text>`;
-  body += `<text x="92" y="68" font-size="11.5" fill="${pal.secondary}">${escapeXml(link.sublabel)}</text>`;
+  body += `<text x="92" y="46" font-size="17" font-weight="700" fill="${pal.text}">${escapeXml(link.label)}</text>`;
+  body += `<text x="92" y="69" font-size="13" font-weight="500" fill="${pal.bodyMuted}">${escapeXml(link.sublabel)}</text>`;
   for (let i = 0; i < 3; i++) {
     const sqFill = i === 2 ? pal.accent : pal.squares[i + 1];
     body += `<rect x="${W - 44 + i * 9}" y="18" width="6" height="6" rx="1.5" fill="${sqFill}"/>`;
@@ -643,8 +640,8 @@ function buildFooterCard(config, mode, t = null) {
   const count = 28;
   const cell = 18, gap = 5, startX = 330, startY = 47;
 
-  let body = `<text x="34" y="61" font-size="14" font-weight="700" fill="${pal.accent}">$</text>`;
-  body += `<text x="52" y="61" font-size="14" font-weight="700" fill="${pal.text}">${cmd}</text>`;
+  let body = `<text x="34" y="61" font-size="15.5" font-weight="700" fill="${pal.accent}">$</text>`;
+  body += `<text x="54" y="61" font-size="15.5" font-weight="700" fill="${pal.text}">${cmd}</text>`;
 
   for (let i = 0; i < count; i++) {
     const prog = frameProgress(t, (i / count) * 0.72, 0.18);
@@ -656,7 +653,7 @@ function buildFooterCard(config, mode, t = null) {
   const doneProg = frameProgress(t, 0.74, 0.22);
   const doneOp = doneProg < 1 ? ` opacity="${(0.2 + 0.8 * doneProg).toFixed(2)}"` : "";
   const doneCls = t === null ? ` class="anim" style="animation:sqPop ${CYCLE}s linear 1.45s both infinite"` : "";
-  body += `<text x="${W - 34}" y="61" font-size="14" font-weight="700" text-anchor="end" fill="${pal.highlight}"${doneOp}${doneCls}>${status}</text>`;
+  body += `<text x="${W - 34}" y="61" font-size="15.5" font-weight="700" text-anchor="end" fill="${pal.highlight}"${doneOp}${doneCls}>${status}</text>`;
 
   return {
     width: W,
@@ -692,7 +689,7 @@ function buildReadme(config) {
     `<p align="center">${pictureTag("projects-heading", "Featured projects heading", "100%")}</p>`,
     `<p align="center">${linkedPic(p[0].url, "project-1", `${p[0].name} — ${p[0].language}`, "49%")}${linkedPic(p[1].url, "project-2", `${p[1].name} — ${p[1].language}`, "49%")}</p>`,
     `<p align="center">${linkedPic(p[2].url, "project-3", `${p[2].name} — ${p[2].language}`, "49%")}${linkedPic(p[3].url, "project-4", `${p[3].name} — ${p[3].language}`, "49%")}</p>`,
-    `<p align="center">${linkedPic(l[0].url, "links-1", `${l[0].label} (${l[0].sublabel})`, "23%")}${linkedPic(l[1].url, "links-2", `${l[1].label} (${l[1].sublabel})`, "23%")}${linkedPic(l[2].url, "links-3", `${l[2].label} (${l[2].sublabel})`, "23%")}${linkedPic(l[3].url, "links-4", `${l[3].label}`, "23%")}</p>`,
+    `<p align="center">${linkedPic(l[0].url, "links-1", `${l[0].label} (${l[0].sublabel})`, "23%")}${linkedPic(l[1].url, "links-2", `${l[1].label} (${l[1].sublabel})`, "23%")}${linkedPic(l[2].url, "links-3", `${l[2].label} (${l[2].sublabel})`, "23%")}${linkedPic(l[3].url, "links-4", `${l[3].label} (${l[3].sublabel})`, "23%")}</p>`,
     `<p align="center">${pictureTag("footer", "git push origin main — Everything up-to-date", "100%")}</p>`,
     "",
   ].join("\n\n");
@@ -828,6 +825,7 @@ async function main() {
 
       let gifBytes = 0;
       if (spec.gif && !skipGifs) {
+        const pal = config.palette[mode];
         const gifPath = path.join(CARDS_DIR, `${spec.id}-${mode}.gif`);
         await renderAnimatedGif({
           svgAt: (t) => spec.make(mode, t).build(""),
@@ -835,6 +833,17 @@ async function main() {
           height: card.height,
           fontFiles: fonts.fontFiles,
           outPath: gifPath,
+          pinnedHexes: [
+            pal.text,
+            pal.secondary,
+            pal.bodyMuted,
+            pal.card,
+            pal.tile,
+            pal.border,
+            pal.empty,
+            pal.accent,
+            pal.highlight,
+          ],
         });
         gifBytes = (await fsp.stat(gifPath)).size;
       }
