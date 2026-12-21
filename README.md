@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.gif" /><img alt="AYUSH — Computer Science Student | Software Developer | AI/ML Learner" src="./profile/cards/header-dark.gif" width="100%" /></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.gif" /><img alt="AYUSH — Computer Science Student | Software Developer | AI/ML Engineer" src="./profile/cards/header-dark.gif" width="100%" /></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.gif" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.gif" /><img alt="AYUSH profile milestone timeline" src="./profile/cards/about-dark.gif" width="100%" /></picture></p>
 
